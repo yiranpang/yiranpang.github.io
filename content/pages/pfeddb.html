@@ -1,0 +1,153 @@
+<!-- Project page for pFedDB (AAAI 2026). Numbers are taken from the paper: Tables 1, 2 and 5, and Figures 3 to 6. -->
+
+<section class="project-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="/projects/">← Projects</a></p>
+    <span class="badge">AAAI 2026</span>
+    <h1>Decoupling Shared and Personalized Knowledge</h1>
+    <p class="project-authors">Yiran Pang, Zhen Ni, Xiangnan Zhong<sup>*</sup></p>
+    <p class="project-affil">Florida Atlantic University · <sup>*</sup>Corresponding author</p>
+    <p class="lead">A dual-branch federated learning framework for multi-domain, non-IID data. pFedDB gives every client <em>a private branch that never leaves the device</em> and aggregates <em>only a shared branch</em>, so collaboration adds to what a client already knows instead of overwriting it.</p>
+    <p class="btn-row">
+      <a class="btn btn-primary" href="https://ojs.aaai.org/index.php/AAAI/article/view/39660" target="_blank" rel="noopener">Paper</a>
+      <a class="btn btn-primary" href="https://github.com/yiranpang/pFedDB" target="_blank" rel="noopener">Code</a>
+      <a class="btn" href="https://ojs.aaai.org/index.php/AAAI/article/view/39660/43621" target="_blank" rel="noopener">PDF</a>
+      <a class="btn" href="https://ojs.aaai.org/index.php/AAAI/article/view/39660/49701" target="_blank" rel="noopener">Poster</a>
+      <a class="btn" href="https://github.com/yiranpang/pFedDB/blob/main/assets/Appendix.pdf" target="_blank" rel="noopener">Appendix</a>
+      <a class="btn" href="#cite">BibTeX</a>
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap rail-grid">
+    <div class="rail">
+      <h2>Overview</h2>
+      <p class="rail-note">Why one global model fails when every client sees a different domain.</p>
+    </div>
+    <div class="rail-body">
+      <p>In multi-domain federated learning each client holds data from a single domain, such as one hospital or one image style, so the client distributions barely overlap. Two problems follow.</p>
+      <p><strong>Catastrophic forgetting.</strong> At the start of every round the server sends the newest global weights, and that download overwrites the model the client has tuned to its own data. Accuracy drops, the client relearns, and the cycle repeats.</p>
+      <p><strong>Negative transfer.</strong> Methods that pull all clients toward a single global optimum force a consensus between domains that disagree, and aggregating knowledge from disparate domains can make a client worse than training alone.</p>
+      <p>pFedDB handles both by separating shared knowledge from personalized knowledge in the structure of the model itself.</p>
+      <div class="stats">
+        <div class="stat"><b>19 of 19</b><span>domains where the client beats its own single-domain baseline</span></div>
+        <div class="stat"><b>4 of 4</b><span>benchmarks with the highest average accuracy among the compared methods</span></div>
+        <div class="stat"><b>30–37%</b><span>fewer bytes sent per communication round</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap rail-grid">
+    <div class="rail">
+      <h2>Method</h2>
+      <p class="rail-note">Split the model, then let each client learn alone before it collaborates.</p>
+    </div>
+    <div class="rail-body">
+      <div class="steps">
+        <div class="step">
+          <p class="step-kicker">Architecture</p>
+          <h3>A dual-branch model</h3>
+          <p>A cut depth <var>l<sub>c</sub></var> splits the backbone. The layers below the cut are cloned into two parallel feature extractors: a shared one that is aggregated across clients, and a private one that stays local. Their features are added element-wise and passed to a local head made of the remaining top layers and the classifier.</p>
+        </div>
+        <div class="step">
+          <p class="step-kicker">Training</p>
+          <h3>A two-phase protocol</h3>
+          <p>In phase 1 each client trains a standard single-branch model on its own data; this is its knowledge anchor. In phase 2 the client clones that model to initialize both branches, trains all of its parameters every round, and uploads only the shared branch, which the server averages.</p>
+        </div>
+      </div>
+      <p>For an input <var>x</var> on client <var>c</var>, the prediction is <var>ŷ</var> = <var>g<sub>p</sub></var>(<var>f<sub>s</sub></var>(<var>x</var>; <var>φ</var>) + <var>f<sub>p</sub></var>(<var>x</var>; <var>ψ<sub>c</sub></var>); <var>ω<sub>c</sub></var>), where only the shared parameters <var>φ</var> are ever sent to the server.</p>
+      <p>Because the private branch is never uploaded, a global update cannot overwrite domain-specific knowledge. Because the two branches are added, the gradient that reaches the shared branch is scaled by the error the client still makes: where the private branch already explains a local feature the loss is small and the shared update is muted, while unexplained patterns produce larger updates. The shared branch therefore learns a general representation that complements each client's expertise. The top layers and the classifier stay on the device, which also keeps the most semantic parameters private.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap rail-grid">
+    <div class="rail">
+      <h2>Results</h2>
+      <p class="rail-note">Four multi-domain benchmarks, one domain per client, five runs each.</p>
+    </div>
+    <div class="rail-body">
+      <div class="fig-pair">
+        <figure class="fig">
+          <img src="/assets/img/pfeddb/scatter.png" alt="Scatter plot of mean accuracy on CheXpert and RSNA against mean accuracy on OpenI and VinBigData for eight methods. pFedDB is the only point above and to the right of the single-domain baseline." width="1467" height="1017" loading="lazy">
+          <figcaption>Chest-X-Ray-4. Dashed lines mark single-domain training. Only pFedDB improves both pairs of domains at once; the other methods help one pair and hurt the other, or trail overall.</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="/assets/img/pfeddb/training_dynamics.png" alt="Average validation accuracy on DomainNet over 300 epochs. After epoch 150, pFedDB rises to about 0.47 and stays there, while FedAvg oscillates around 0.39." width="1400" height="1045" loading="lazy">
+          <figcaption>DomainNet. Both federated methods start from the same locally trained checkpoint at round 150. FedAvg oscillates because every download overwrites the client's weights; pFedDB rises and stays above the local baseline.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Average accuracy (%)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Method</th><th>Chest-X-Ray-4</th><th>Digits-Five</th><th>Office-Caltech-10</th><th>DomainNet</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Single domain</td><td>80.7</td><td>82.6</td><td>65.1</td><td>42.8</td></tr>
+            <tr><td>FedAvg</td><td>79.6</td><td>82.7</td><td>62.7</td><td>41.5</td></tr>
+            <tr><td>FedProx</td><td>79.0</td><td>82.7</td><td>62.0</td><td>41.6</td></tr>
+            <tr><td>FedBN</td><td>81.0</td><td>85.2</td><td>70.5</td><td>48.0</td></tr>
+            <tr><td>pFedSD</td><td>81.1</td><td>83.6</td><td>72.7</td><td>46.2</td></tr>
+            <tr><td>FedSSD</td><td>81.2</td><td>83.4</td><td>70.1</td><td>45.3</td></tr>
+            <tr><td>FedWon</td><td>81.5</td><td>85.4</td><td>72.2</td><td>48.8</td></tr>
+            <tr class="ours"><td>pFedDB (ours)</td><td>83.4</td><td>86.8</td><td>73.4</td><td>50.3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">Mean classification accuracy over the domains of each benchmark, averaged over 5 runs. The table lists the methods evaluated on all four benchmarks; the paper reports every domain and four more baselines on the first two. Backbones: DenseNet-121 for Chest-X-Ray-4, a simple CNN for Digits-Five, and AlexNet for the other two.</p>
+
+      <h3>What else the paper shows</h3>
+      <ul class="points">
+        <li><strong>Communication.</strong> Only the shared branch is transmitted, which removes 30–37% of the bytes sent per round on a simple CNN, AlexNet, and DenseNet-121. The first 150 of the 300 rounds are local, so total traffic is well below half that of full-model baselines.</li>
+        <li><strong>New clients.</strong> A client that joins late, downloads the shared branch, and freezes it starts at the highest accuracy and converges fastest, ahead of fine-tuning the whole network and of training from scratch.</li>
+        <li><strong>Cut depth.</strong> Accuracy is best when about 70% of the parameters sit in the shared branch. This holds for AlexNet, DenseNet-121, and a lightweight Vision Transformer.</li>
+        <li><strong>Fusion.</strong> Plain element-wise addition reaches 73.4% on Office-Caltech-10, above concatenation, attention gating, and fixed weighted sums (70.5–72.7%), with no extra parameters.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap rail-grid">
+    <div class="rail">
+      <h2>Chest-X-Ray-4</h2>
+      <p class="rail-note">A new benchmark released with the paper.</p>
+    </div>
+    <div class="rail-body">
+      <p>Chest-X-Ray-4 unifies four public chest X-ray datasets, CheXpert, OpenI, RSNA, and VinBigData, into one binary task: lung opacity versus normal. Each dataset is one client, which gives a federated benchmark with real-world non-IID data.</p>
+      <p class="btn-row">
+        <a class="btn" href="https://huggingface.co/datasets/ODDS2022/Chest-X-Ray-4" target="_blank" rel="noopener">Dataset on Hugging Face</a>
+        <a class="btn" href="https://huggingface.co/ODDS2022/pFedDB" target="_blank" rel="noopener">Trained checkpoints</a>
+        <a class="btn" href="https://github.com/yiranpang/pFedDB#usage" target="_blank" rel="noopener">Setup and training</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cite">
+  <div class="wrap rail-grid">
+    <div class="rail">
+      <h2>Cite</h2>
+    </div>
+    <div class="rail-body">
+      <div class="codeblock" id="cite-bibtex">
+        <button type="button" class="copy" data-copy="cite-bibtex">Copy</button>
+        <pre><code>@inproceedings{pang2026decoupling,
+  title={Decoupling Shared and Personalized Knowledge: A Dual-Branch Federated Learning Framework for Multi-Domain with Non-IID Data},
+  author={Pang, Yiran and Ni, Zhen and Zhong, Xiangnan},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume={40},
+  number={29},
+  pages={24745--24754},
+  year={2026}
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>

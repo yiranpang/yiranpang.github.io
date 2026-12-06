@@ -1,0 +1,245 @@
+# Site content. Edit this file, then run `python build.py`.
+#
+# Text fields accept a little inline markup:
+#   [text](https://example.com)   link
+#   **text**                      bold
+#   *text*                        italic
+# Publications are not here: they come from papers.bib.
+
+[site]
+url = "https://yiranpang.github.io"
+name = "Yiran Pang"
+role = "Ph.D. Candidate in Computer Science"
+affiliation = "Florida Atlantic University"
+affiliation_url = "https://www.fau.edu/"
+description = "Yiran Pang is a Ph.D. candidate in Computer Science at Florida Atlantic University, working on federated learning, federated reinforcement learning, and the reliability of LLM agents and vision-language-action policies."
+photo = "/assets/img/prof_pic.jpg"
+cv = "/assets/pdf/Yiran_CV.pdf"
+scholar_id = "0E9U9HIAAAAJ"
+
+# Buttons under the name on the home page. `primary = true` draws a filled button.
+[[links]]
+label = "CV"
+url = "/assets/pdf/Yiran_CV.pdf"
+primary = true
+
+[[links]]
+label = "Google Scholar"
+url = "https://scholar.google.com/citations?user=0E9U9HIAAAAJ&hl=en"
+primary = true
+
+[[links]]
+label = "GitHub"
+url = "https://github.com/yiranpang"
+
+[[links]]
+label = "LinkedIn"
+url = "https://www.linkedin.com/in/yiran-pang-16522924b/"
+
+[[links]]
+label = "yr.pang@outlook.com"
+url = "mailto:yr.pang@outlook.com"
+
+# ---------------------------------------------------------------------------
+# Home page
+# ---------------------------------------------------------------------------
+
+[about]
+# The large sentence under the name. The first *italic* phrase is drawn in
+# orange and the second in blue.
+lead = "I work on *learning under heterogeneity*, meaning federated learning and federated reinforcement learning across non-IID clients, domains, and environments, and on *the reliability of foundation-model systems*, from LLM agents that use tools to vision-language-action policies for robots."
+
+# Shown under the lead. Paragraphs are separated by a blank line.
+bio = """
+I am advised by [Prof. Zhen Ni](https://www.fau.edu/engineering/directory/faculty/ni/) and [Prof. Xiangnan Zhong](https://www.fau.edu/engineering/directory/faculty/zhong/) (GPA 4.0/4.0) and expect to graduate in August 2027. My recent first-author papers appear at NeurIPS, AAAI, and IJCNLP–AACL.
+"""
+
+[[awards]]
+year = "2024"
+title = "Best Journal Publication"
+detail = "FAU College of Engineering & Computer Science"
+
+[[awards]]
+year = "2023 – 2025"
+title = "Academic Achievement Award"
+detail = "FAU College of Engineering & Computer Science"
+
+[[awards]]
+year = "2021"
+title = "National Mathematical Contest in Modeling, 2nd Prize"
+
+# ---------------------------------------------------------------------------
+# Projects with their own page. These are the cards on the home page and at
+# the top of /projects/. `url` is where the card goes: a page on this site
+# (see [[pages]] below), another GitHub Pages site, or a repository.
+# Set `featured = false` to keep a card off the home page.
+# ---------------------------------------------------------------------------
+
+[[projects]]
+name = "GAdapHeadFRL"
+tag = "NeurIPS 2026"
+title = "Grouped Adaptive Head Mixing for Personalized Multi-Task Federated Reinforcement Learning"
+summary = "Agents with different tasks learn together by exchanging model parameters, never trajectories. Each agent decides with whom to share its task head, and how much."
+url = "https://yiranpang.github.io/GAdapHeadFRL/"
+url_label = "Project page"
+featured = true
+
+[[projects]]
+name = "pFedDB"
+tag = "AAAI 2026"
+title = "Decoupling Shared and Personalized Knowledge: A Dual-Branch Federated Learning Framework for Multi-Domain with Non-IID Data"
+summary = "A dual-branch model with a two-phase training protocol. Only the shared branch is aggregated, so the server never overwrites what a client has learned about its own domain."
+url = "/projects/pfeddb/"
+url_label = "Project page"
+featured = true
+links = [
+  { label = "Code", url = "https://github.com/yiranpang/pFedDB" },
+  { label = "Paper", url = "https://ojs.aaai.org/index.php/AAAI/article/view/39660" },
+]
+
+[[projects]]
+name = "P2Maze"
+tag = "SoutheastCon 2026"
+title = "A Protocol-Paired Sim-to-Real Robot Maze Navigation Dataset for Zero-Shot Transfer and Few-Shot Adaptation"
+summary = "Paired offline trajectories from a Gazebo simulation and a physically matched TurtleBot3 maze, with a benchmark for zero-shot transfer and few-shot real-world adaptation."
+url = "https://github.com/yiranpang/P2Maze"
+url_label = "Dataset on GitHub"
+featured = true
+
+[[projects]]
+name = "Zetesis AI"
+tag = "Research collective"
+title = "Open research on autonomous intelligence"
+summary = "An open research collective building reliable autonomous multi-agent research systems. Recent work measures the creativity of frontier LLMs in automated research."
+url = "https://zetesisai.github.io/"
+url_label = "Website"
+featured = true
+
+# ---------------------------------------------------------------------------
+# Projects without a page of their own, listed below the cards on /projects/.
+# ---------------------------------------------------------------------------
+
+[[other_projects]]
+period = "2025 – Present"
+title = "Wearable Soft Magnetic Sensor Arrays for Robust FMG Recognition"
+points = [
+  "Building upon a soft-magnetic FMG prosthetic sensing system for real-time muscle pattern recognition",
+  "Developing algorithms to handle sensor displacement and subject variability due to different wearing positions",
+  "Exploring OOD detection and cross-domain adaptation methods to improve robustness and classification accuracy",
+]
+
+[[other_projects]]
+period = "2022"
+title = "Intelligent Data Analysis and Decision System for Construction Sites"
+points = [
+  "Implemented real-time safety compliance inspection using YOLO for unsafe behaviors and warning-sign detection",
+  "Designed server-side multi-stream video scheduling and parallel detection interfaces for early-warning analytics",
+]
+
+[[other_projects]]
+period = "2021"
+title = "Anti-Forgery Code Identification System for Cigarette Packaging"
+points = [
+  "Built a commercial-grade 32-bit CRNN-based recognition system for transparent laser anti-counterfeiting codes",
+  "Migrated PyTorch models (CRNN, CTPN, YOLO, DBNet) to NCNN through ONNX",
+  "Optimized C++ inference pipelines for cross-platform deployment",
+  "Integrated C++ and Java via JNI for Android and WeChat mini-program applications",
+]
+
+[[other_projects]]
+period = "2021"
+title = "Recognition System for Traditional Chinese Medicine Pieces"
+points = [
+  "Developed a ResNet-based classification and quality-grading model",
+  "Improved accuracy from 79% → 96.9% via dataset curation, augmentation, and iterative refinement",
+  "Deployed a lightweight network service for mobile access",
+]
+
+[[other_projects]]
+period = "2019"
+title = "Big Data Safety Monitoring and Management System for Tourism"
+points = [
+  "Enhanced SlowFast-based violence recognition model (↑ 5% accuracy) for real-time deployment",
+  "Improved crowd-counting accuracy by 30% through algorithmic optimization",
+  "Developed abnormal-crowd detection and real-time alerting functions for high-risk scenes",
+]
+
+# ---------------------------------------------------------------------------
+# Teaching  (/teaching/)
+# ---------------------------------------------------------------------------
+
+[[teaching]]
+institution = "Florida Atlantic University"
+role = "Teaching Assistant"
+courses = [
+  { code = "CAP 6629", title = "Reinforcement Learning", terms = "2025 – 2026" },
+  { code = "CAP 5625", title = "Computational Foundations of AI", terms = "Summer 2025" },
+  { code = "COT 6405", title = "Analysis of Algorithms", terms = "Spring 2024, Fall 2024" },
+]
+
+# ---------------------------------------------------------------------------
+# Services  (/review/)
+# ---------------------------------------------------------------------------
+
+[[service]]
+heading = "Journal / Conference Reviewer"
+
+[[service.groups]]
+name = "Conferences"
+items = [
+  "Conference on Neural Information Processing Systems (NeurIPS)",
+  "AAAI Conference on Artificial Intelligence (AAAI)",
+  "IEEE International Conference on Tools with Artificial Intelligence (ICTAI)",
+]
+
+[[service.groups]]
+name = "IEEE"
+items = [
+  "IEEE Transactions on Neural Networks and Learning Systems",
+  "IEEE Transactions on Emerging Topics in Computational Intelligence",
+  "IEEE Internet of Things Journal",
+  "IEEE Signal Processing Letters",
+  "IEEE Journal of Biomedical and Health Informatics",
+]
+
+[[service.groups]]
+name = "Elsevier"
+items = [
+  "Neurocomputing",
+  "Pattern Recognition",
+  "Marine Pollution Bulletin",
+]
+
+[[service.groups]]
+name = "Springer Nature"
+items = [
+  "Scientific Reports",
+  "Multimedia Systems",
+  "Signal, Image and Video Processing",
+  "Cluster Computing",
+  "Discover Computing",
+  "*npj* Heritage Science",
+  "Data Mining and Knowledge Discovery",
+  "Discover Internet of Things",
+  "Journal of Big Data",
+  "International Journal of Automation and Computing",
+]
+
+[[service.groups]]
+name = "Taylor & Francis"
+items = ["British Poultry Science"]
+
+[[service.groups]]
+name = "JMIR Publications"
+items = ["JMIR AI"]
+
+# ---------------------------------------------------------------------------
+# Hand-written pages. Each `source` is an HTML fragment in content/pages/ that
+# is wrapped in the site header and footer. Add one per project page.
+# ---------------------------------------------------------------------------
+
+[[pages]]
+path = "/projects/pfeddb/"
+source = "pages/pfeddb.html"
+title = "pFedDB: Decoupling Shared and Personalized Knowledge"
+description = "pFedDB is a dual-branch federated learning framework for multi-domain, non-IID data (AAAI 2026). Only the shared branch is aggregated, so each client's private branch is never overwritten."
