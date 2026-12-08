@@ -8,7 +8,7 @@
 # point at one with `paper = "<key>"`.
 
 [site]
-url = "https://yiranpang.github.io"
+url = "https://yiranpang.com"
 name = "Yiran Pang"
 role = "Ph.D. Candidate in Computer Science"
 affiliation = "Florida Atlantic University"
@@ -55,20 +55,6 @@ bio = """
 I am advised by [Prof. Zhen Ni](https://www.fau.edu/engineering/directory/faculty/ni/) and [Prof. Xiangnan Zhong](https://www.fau.edu/engineering/directory/faculty/zhong/) (GPA 4.0/4.0) and expect to graduate in August 2027. My recent first-author papers appear at NeurIPS, AAAI, and IJCNLP–AACL.
 """
 
-[[awards]]
-year = "2024"
-title = "Best Journal Publication"
-detail = "FAU College of Engineering & Computer Science"
-
-[[awards]]
-year = "2023 – 2025"
-title = "Academic Achievement Award"
-detail = "FAU College of Engineering & Computer Science"
-
-[[awards]]
-year = "2021"
-title = "National Mathematical Contest in Modeling, 2nd Prize"
-
 # ---------------------------------------------------------------------------
 # Selected work: the illustrated cards on the home page and at the top of
 # /projects/. A card is a paper, a project, or both.
@@ -80,15 +66,17 @@ title = "National Mathematical Contest in Modeling, 2nd Prize"
 #   tag, title needed only when there is no `paper`.
 #   summary    one or two sentences.
 #   points     optional short facts listed under the summary.
-#   image      required. A figure under static/, about 2:1. `image_fit = "cover"`
-#              fills the frame (photos); the default shows the whole figure on
-#              white (diagrams). `image_alt` describes it for screen readers.
+#   image      required: a picture under static/ that makes people want to open
+#              the card (the setting, the robots, the data), not a method diagram.
+#              `image_fit = "cover"` fills the 2:1 frame; the default shows the
+#              whole picture on white. `image_alt` describes it for screen readers.
 #   url        where the card goes. Default: the paper's project page, else the
 #              paper itself. `url_label` names it.
 #   links      extra links: [{ label = "...", url = "..." }]
 #   featured   false keeps the card off the home page.
 #
-# With an odd number of cards the first one is drawn wide.
+# With an odd number of cards the first one is drawn wide, and its picture keeps
+# its own shape instead of the 2:1 frame.
 # ---------------------------------------------------------------------------
 
 [[projects]]
@@ -100,8 +88,9 @@ points = [
   "Converged-task ratio up from 50.0% to 72.9% over the personalized baseline",
   "Evaluated on MiniGrid (up to 12 tasks) and MetaWorld (up to 50 tasks)",
 ]
-image = "/assets/img/cards/gadapheadfrl.png"
-image_alt = "System overview of GAdapHeadFRL: an initial probing phase in which the server groups agents by task signature, then a main training phase with group prototypes and adaptive head mixing."
+image = "/assets/img/cards/gadapheadfrl.jpg"
+image_fit = "cover"
+image_alt = "A server that aggregates model parameters only, connected to five agents, each a robot arm with its own task: reach, pick-place, button-press, door-open and drawer-open."
 
 [[projects]]
 name = "pFedDB"
@@ -111,8 +100,9 @@ points = [
   "Every client beats its own single-domain baseline, on all 19 domains tested",
   "30–37% fewer bytes sent per communication round",
 ]
-image = "/assets/img/cards/pfeddb.png"
-image_alt = "The pFedDB architecture: a single-branch model in phase 1; in phase 2, a shared branch between the private branches of two clients."
+image = "/assets/img/cards/pfeddb.jpg"
+image_fit = "cover"
+image_alt = "A server that aggregates the shared branch only, connected to four clients. Each client holds one image domain: clip art, infographics, photos and quick sketches of the same airplane, alarm clock and backpack."
 
 [[projects]]
 paper = "Pang2025IJCNLP"
@@ -134,7 +124,8 @@ points = [
   "Benchmarks zero-shot transfer, few-shot adaptation, and robustness to LiDAR corruption",
 ]
 image = "/assets/img/cards/p2maze.jpg"
-image_alt = "The simulated maze in Gazebo next to the matching physical maze."
+image_fit = "cover"
+image_alt = "Left: the simulated maze in Gazebo with the robot's LiDAR beams. Right: the matching physical maze with TurtleBot3 robots."
 url = "https://github.com/yiranpang/P2Maze"
 url_label = "Dataset on GitHub"
 
@@ -143,11 +134,13 @@ name = "Zetesis AI"
 tag = "Research collective"
 title = "Open research on autonomous intelligence"
 summary = "An open research collective building reliable autonomous multi-agent research systems. Recent work measures the creativity of frontier LLMs in automated research."
-image = "/assets/img/cards/zetesis.jpg"
-image_fit = "cover"
-image_alt = "The Zetesis AI home page: Accelerating scientific discovery."
-url = "https://zetesisai.github.io/"
+image = "/assets/img/cards/zetesis.png"
+image_alt = "Running-best validation loss over 100 research iterations for six frontier LLMs. All start from the same baseline and end at different levels."
+url = "https://zetesisai.com/"
 url_label = "Website"
+links = [
+  { label = "Creativity study", url = "https://zetesisai.com/research/measuring-creativity-of-frontier-llms/" },
+]
 
 # ---------------------------------------------------------------------------
 # Projects without a page of their own, listed below the cards on /projects/.

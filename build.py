@@ -500,13 +500,6 @@ class Site:
 </section>"""
 
         featured = [p for p in data.get("projects", []) if p.get("featured", True)]
-        awards = "".join(
-            f'<li class="entry"><span class="entry-label">{esc(a["year"])}</span>'
-            f'<div><p class="entry-title">{inline(a["title"])}</p>'
-            + (f'<p class="entry-meta">{inline(a["detail"])}</p>' if a.get("detail") else "")
-            + "</div></li>"
-            for a in data.get("awards", [])
-        )
         body = hero
         if featured:
             body += section(
@@ -515,8 +508,6 @@ class Site:
                 note=f'<a href="/publications/">All {len(self.pubs)} publications →</a><br>'
                 '<a href="/projects/">Other projects →</a>',
             )
-        if awards:
-            body += section("Awards", f'<ul class="entries">{awards}</ul>')
 
         person = {
             "@context": "https://schema.org",

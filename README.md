@@ -17,7 +17,7 @@ python build.py            # 只生成
 
 | 路径 | 内容 |
 |---|---|
-| `content/site.toml` | 个人信息、首页简介、Selected work 卡片、教学、审稿服务、奖项 |
+| `content/site.toml` | 个人信息、首页简介、Selected work 卡片、教学、审稿服务 |
 | `content/papers.bib` | 论文列表 |
 | `content/citations.json` | Google Scholar 引用数 |
 | `content/pages/` | 手写的项目页（HTML 片段，自动套用站点页头页脚） |
@@ -27,7 +27,7 @@ python build.py            # 只生成
 
 ## 常见修改
 
-**改简介、链接、教学、审稿列表、奖项**：编辑 `content/site.toml`。文本里可以写 `[文字](链接)`、`**加粗**`、`*斜体*`。
+**改简介、链接、教学、审稿列表**：编辑 `content/site.toml`。文本里可以写 `[文字](链接)`、`**加粗**`、`*斜体*`。
 
 **加论文**：在 `content/papers.bib` 里加一条 BibTeX。同一年内按文件中的先后顺序显示。除标准字段外，站点还识别这些字段：
 
@@ -58,9 +58,10 @@ image_alt = "图片的文字描述"
 ```
 
 - 没有论文的项目不写 `paper`，改写 `tag`、`title`、`url`、`url_label`。
-- 图片默认完整显示在白底上（适合框图）；照片或截图加 `image_fit = "cover"` 铺满图框。图框是 2:1，接近这个比例的图效果最好。
+- 选图原则：放能吸引人点进去的图（任务场景、机器人、数据样例），不要放方法框图。
+- 图框是 2:1。`image_fit = "cover"` 铺满图框（图片本身做成 2:1 最好）；不写则完整显示在白底上（适合曲线图）。
 - 卡片点击后默认去论文的 Project page，没有就打开论文；用 `url` / `url_label` 可以改。
-- 卡片数为奇数时，第一张会占满整行并显示大图。
+- 卡片数为奇数时，第一张会占满整行，图片按自身比例显示，可以用横幅形状的图。
 - `featured = false` 的卡片只出现在 `/projects/`，不上首页。
 - 卡片必须有图：缺 `image` 或文件不存在时构建会报错。
 
