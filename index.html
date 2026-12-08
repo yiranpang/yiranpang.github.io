@@ -18,7 +18,7 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}})()</script>
-<link rel="stylesheet" href="/style.css?v=4e40b89e">
+<link rel="stylesheet" href="/style.css?v=8eb835d6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,114 +46,83 @@
   </div>
 </section><section class="band ">
   <div class="wrap rail-grid">
-    <div class="rail"><h2>Projects</h2><p class="rail-note"><a href="/projects/">All projects →</a></p></div>
+    <div class="rail"><h2>Selected work</h2><p class="rail-note"><a href="/publications/">All 18 publications →</a><br><a href="/projects/">Other projects →</a></p></div>
     <div class="rail-body"><div class="cards"><article class="card">
-  <span class="badge">NeurIPS 2026</span>
-  <h3 class="card-name"><a href="https://yiranpang.github.io/GAdapHeadFRL/" target="_blank" rel="noopener">GAdapHeadFRL</a></h3>
-  <p class="card-title">Grouped Adaptive Head Mixing for Personalized Multi-Task Federated Reinforcement Learning</p>
-  <p class="card-summary">Agents with different tasks learn together by exchanging model parameters, never trajectories. Each agent decides with whom to share its task head, and how much.</p>
-  <p class="card-links"><span class="card-go">Project page <span aria-hidden="true">→</span></span></p>
-</article><article class="card">
-  <span class="badge">AAAI 2026</span>
-  <h3 class="card-name"><a href="/projects/pfeddb/">pFedDB</a></h3>
-  <p class="card-title">Decoupling Shared and Personalized Knowledge: A Dual-Branch Federated Learning Framework for Multi-Domain with Non-IID Data</p>
-  <p class="card-summary">A dual-branch model with a two-phase training protocol. Only the shared branch is aggregated, so the server never overwrites what a client has learned about its own domain.</p>
-  <p class="card-links"><span class="card-go">Project page <span aria-hidden="true">→</span></span><a href="https://github.com/yiranpang/pFedDB" class="card-link" target="_blank" rel="noopener">Code</a><a href="https://ojs.aaai.org/index.php/AAAI/article/view/39660" class="card-link" target="_blank" rel="noopener">Paper</a></p>
-</article><article class="card">
-  <span class="badge">SoutheastCon 2026</span>
-  <h3 class="card-name"><a href="https://github.com/yiranpang/P2Maze" target="_blank" rel="noopener">P2Maze</a></h3>
-  <p class="card-title">A Protocol-Paired Sim-to-Real Robot Maze Navigation Dataset for Zero-Shot Transfer and Few-Shot Adaptation</p>
-  <p class="card-summary">Paired offline trajectories from a Gazebo simulation and a physically matched TurtleBot3 maze, with a benchmark for zero-shot transfer and few-shot real-world adaptation.</p>
-  <p class="card-links"><span class="card-go">Dataset on GitHub <span aria-hidden="true">→</span></span></p>
-</article><article class="card">
-  <span class="badge">Research collective</span>
-  <h3 class="card-name"><a href="https://zetesisai.github.io/" target="_blank" rel="noopener">Zetesis AI</a></h3>
-  <p class="card-title">Open research on autonomous intelligence</p>
-  <p class="card-summary">An open research collective building reliable autonomous multi-agent research systems. Recent work measures the creativity of frontier LLMs in automated research.</p>
-  <p class="card-links"><span class="card-go">Website <span aria-hidden="true">→</span></span></p>
-</article></div></div>
+  <div class="card-media"><img src="/assets/img/cards/gadapheadfrl.png?v=2a6e62a1" alt="System overview of GAdapHeadFRL: an initial probing phase in which the server groups agents by task signature, then a main training phase with group prototypes and adaptive head mixing." loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <div class="card-head">
+      <p class="card-meta"><span class="badge">NeurIPS 2026</span><span class="pub-topic">Federated RL</span></p>
+      <h3 class="card-name"><a href="https://yiranpang.github.io/GAdapHeadFRL/" target="_blank" rel="noopener">GAdapHeadFRL</a></h3>
+      <p class="card-title">Grouped Adaptive Head Mixing for Personalized Multi-Task Federated Reinforcement Learning</p>
+      <p class="card-authors"><strong>Yiran Pang</strong>, Zhen Ni, Dimitris Pados, Xiangnan Zhong</p>
+    </div>
+    <div class="card-text">
+      <p class="card-summary">Agents with different tasks learn together by exchanging model parameters, never trajectories. Each agent decides with whom to share its task head, and how much.</p>
+      <ul class="card-points"><li>Up to 24.5% relative improvement on MiniGrid over personalized multi-task FRL baselines</li><li>Converged-task ratio up from 50.0% to 72.9% over the personalized baseline</li><li>Evaluated on MiniGrid (up to 12 tasks) and MetaWorld (up to 50 tasks)</li></ul>
+      <p class="card-links"><span class="card-go">Project page <span aria-hidden="true">→</span></span><a href="/assets/pdf/papers/gadapheadfrl-neurips-2026.pdf" class="card-link">Paper</a></p>
+    </div>
   </div>
-</section><section class="band ">
-  <div class="wrap rail-grid">
-    <div class="rail"><h2>Selected publications</h2><p class="rail-note"><a href="/publications/">All 18 publications →</a></p></div>
-    <div class="rail-body"><ol class="pubs"><li class="pub" data-topic="Federated RL" data-search="grouped adaptive head mixing for personalized multi-task federated reinforcement learning yiran pang zhen ni dimitris pados xiangnan zhong advances in neural information processing systems (neurips) neurips federated rl  2026">
-  <div class="pub-tags"><span class="badge">NeurIPS</span><span class="pub-topic">Federated RL</span></div>
-  <h3 class="pub-title"><a href="https://yiranpang.github.io/GAdapHeadFRL/" target="_blank" rel="noopener">Grouped Adaptive Head Mixing for Personalized Multi-Task Federated Reinforcement Learning</a></h3>
-  <p class="pub-authors"><strong>Yiran Pang</strong>, Zhen Ni, Dimitris Pados, Xiangnan Zhong</p>
-  <p class="pub-venue"><span class="pub-venue-name">Advances in Neural Information Processing Systems (NeurIPS)</span>, 2026</p>
-  <div class="pub-actions"><button type="button" class="chip" data-toggle="abs-Pang2026NeurIPS" aria-expanded="false" aria-controls="abs-Pang2026NeurIPS">Abstract</button><button type="button" class="chip" data-toggle="bib-Pang2026NeurIPS" aria-expanded="false" aria-controls="bib-Pang2026NeurIPS">BibTeX</button><a href="https://yiranpang.github.io/GAdapHeadFRL/" class="chip" target="_blank" rel="noopener">Project page</a></div>
-  <div class="pub-panel" id="abs-Pang2026NeurIPS" hidden><p>Multi-task reinforcement learning (MT-RL) trains a single agent to solve multiple tasks by leveraging shared knowledge across task domains. However, most MT-RL methods assume centralized access to task data, making them impractical for privacy-sensitive or large-scale distributed settings. Multi-task federated reinforcement learning (MT-FRL) mitigates this issue by enabling agents to collaborate through shared models rather than raw trajectories, but often suffers from unstable performance under task heterogeneity, negative transfer, and imbalanced learning across tasks. A fundamental question in MT-FRL is how each agent should decide with whom to share skills and how strongly to rely on shared knowledge. To answer this question, we propose GAdapHeadFRL, a personalized MT-FRL framework based on geometry-aware grouping and adaptive decision-layer task-head mixing. First, we decompose the local Bellman residual into representation and task-head estimation errors, and derive a closed-form optimal sharing strength governed by task mismatch and estimation uncertainty. Second, we instantiate this insight by identifying compatible client groups from local updated geometry, constructing group-specific task-head prototypes, and dynamically mixing them with local heads using lightweight practical proxies. Experiments on heterogeneous benchmarks, including MiniGrid (up to 12 tasks) and MetaWorld (up to 50 tasks), show that GAdapHeadFRL consistently outperforms state-of-the-art personalized MT-FRL baselines. It achieves up to 24.5% relative improvement on MiniGrid, increases the converged-task ratio from 50.0% to 72.9% over the personalized baseline. In addition, the proposed method reduces the average performance standard deviation by over 50% compared with centralized MT-RL references. These results demonstrate that geometry-aware grouping and adaptive task-head mixing provide an effective and scalable principle for heterogeneous MT-FRL.</p></div><div class="pub-panel pub-bibtex" id="bib-Pang2026NeurIPS" hidden><button type="button" class="copy" data-copy="bib-Pang2026NeurIPS">Copy</button><pre><code>@inproceedings{Pang2026NeurIPS,
-  author = {Pang, Yiran and Ni, Zhen and Pados, Dimitris and Zhong, Xiangnan},
-  title = {Grouped Adaptive Head Mixing for Personalized Multi-Task Federated Reinforcement Learning},
-  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
-  year = {2026}
-}</code></pre></div>
-</li><li class="pub" data-topic="Federated Learning" data-search="decoupling shared and personalized knowledge: a dual-branch federated learning framework for multi-domain with non-iid data yiran pang zhen ni xiangnan zhong proceedings of the aaai conference on artificial intelligence aaai federated learning  2026">
-  <div class="pub-tags"><span class="badge">AAAI</span><span class="pub-topic">Federated Learning</span></div>
-  <h3 class="pub-title"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/39660" target="_blank" rel="noopener">Decoupling Shared and Personalized Knowledge: A Dual-Branch Federated Learning Framework for Multi-Domain with Non-IID Data</a></h3>
-  <p class="pub-authors"><strong>Yiran Pang</strong>, Zhen Ni, Xiangnan Zhong</p>
-  <p class="pub-venue"><span class="pub-venue-name">Proceedings of the AAAI Conference on Artificial Intelligence</span>, 40(29), pp. 24745–24754, 2026</p>
-  <div class="pub-actions"><button type="button" class="chip" data-toggle="abs-Pang2026AAAI" aria-expanded="false" aria-controls="abs-Pang2026AAAI">Abstract</button><button type="button" class="chip" data-toggle="bib-Pang2026AAAI" aria-expanded="false" aria-controls="bib-Pang2026AAAI">BibTeX</button><a href="https://ojs.aaai.org/index.php/AAAI/article/view/39660" class="chip" target="_blank" rel="noopener">Paper</a><a href="/projects/pfeddb/" class="chip">Project page</a><a href="https://github.com/yiranpang/pFedDB" class="chip" target="_blank" rel="noopener">Code</a></div>
-  <div class="pub-panel" id="abs-Pang2026AAAI" hidden><p>Federated learning (FL) enables collaborative model training without centralizing data. In multi-domain scenarios with non-identically and independently distributed (non-IID) data, prediction performance is often hindered by catastrophic forgetting of specialized local knowledge and negative transfer from conflicting client updates. To address these challenges, we propose a personalized FL framework with dual-branch (pFedDB) structure and a two-phase training protocol. The dual-branch architecture separates the model into a shared branch for cross-client aggregation and a private branch that remains on each local client. The private branch is never overwritten by server updates, which prevents the catastrophic forgetting of domain-specific knowledge. This structure also significantly reduces communication overhead per round as only the shared branch is transmitted. To mitigate negative transfer, our two-phase protocol first establishes a personalized knowledge anchor by training a single-branch expert model on each client’s local data. In the second phase, the locally trained model is cloned to initialize private and shared branches. Only the shared branch is aggregated in federated training. This process enables the shared branch to learn a general representation that complements the established local expertise. This design consistently improves the performance of every client over its single-domain baseline, overcoming the challenge of negative transfer among clients. Experiments on our new Chest-X-Ray-4 suite and three public benchmarks show that the proposed pFedDB method obtains 30% saving in communication overhead per round and competitive or better accuracy performance than recent FL methods.</p></div><div class="pub-panel pub-bibtex" id="bib-Pang2026AAAI" hidden><button type="button" class="copy" data-copy="bib-Pang2026AAAI">Copy</button><pre><code>@inproceedings{Pang2026AAAI,
-  author = {Pang, Yiran and Ni, Zhen and Zhong, Xiangnan},
-  title = {Decoupling Shared and Personalized Knowledge: A Dual-Branch Federated Learning Framework for Multi-Domain with Non-IID Data},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year = {2026},
-  volume = {40},
-  number = {29},
-  pages = {24745--24754},
-  url = {https://ojs.aaai.org/index.php/AAAI/article/view/39660}
-}</code></pre></div>
-</li><li class="pub" data-topic="Embodied AI" data-search="is openvla truly robust? a systematic evaluation of positional robustness yiran pang yiheng zhao zhuopu zhou tingkai hu ranxin hou proceedings of the 14th international joint conference on natural language processing and the 4th conference of the asia-pacific chapter of the association for computational linguistics ijcnlp–aacl embodied ai  2025">
-  <div class="pub-tags"><span class="badge">IJCNLP–AACL</span><span class="pub-topic">Embodied AI</span></div>
-  <h3 class="pub-title"><a href="https://aclanthology.org/2025.ijcnlp-short.1" target="_blank" rel="noopener">Is OpenVLA Truly Robust? A Systematic Evaluation of Positional Robustness</a></h3>
-  <p class="pub-authors"><strong>Yiran Pang</strong><sup>*</sup>, Yiheng Zhao<sup>*</sup>, Zhuopu Zhou, Tingkai Hu, Ranxin Hou <span class="pub-footnote"><sup>*</sup>equal contribution</span></p>
-  <p class="pub-venue"><span class="pub-venue-name">Proceedings of the 14th International Joint Conference on Natural Language Processing and the 4th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics</span>, pp. 1–6, 2025</p>
-  <div class="pub-actions"><button type="button" class="chip" data-toggle="abs-Pang2025IJCNLP" aria-expanded="false" aria-controls="abs-Pang2025IJCNLP">Abstract</button><button type="button" class="chip" data-toggle="bib-Pang2025IJCNLP" aria-expanded="false" aria-controls="bib-Pang2025IJCNLP">BibTeX</button><a href="https://aclanthology.org/2025.ijcnlp-short.1" class="chip" target="_blank" rel="noopener">Paper</a></div>
-  <div class="pub-panel" id="abs-Pang2025IJCNLP" hidden><p>Pretrained language and vision-language models have become core components in building vision-language-action models (VLAs) due to their strong spatial reasoning capabilities. Evaluating the robustness of VLAs is crucial to ensuring their reliability in practical scenarios. Although prior work has focused on background and environment robustness, positional robustness remains underexplored. In this paper, we propose a comprehensive evaluation protocol to assess the positional robustness of VLAs and apply it to OpenVLA, an open-source, high-performing, and efficient model well suited for real-world deployment. We find that OpenVLA succeeds only when the target object is placed at one of the two positions encountered during training. Even in these cases, the success rate never exceeds 50% because it exhibits a memorized behavior that it randomly executes a grasping action toward one of the two fixed positions without relying on perception to localize the target object. This reveals that OpenVLA’s positional robustness is extremely weak.</p></div><div class="pub-panel pub-bibtex" id="bib-Pang2025IJCNLP" hidden><button type="button" class="copy" data-copy="bib-Pang2025IJCNLP">Copy</button><pre><code>@inproceedings{Pang2025IJCNLP,
-  author = {Yiran Pang and Yiheng Zhao and Zhuopu Zhou and Tingkai Hu and Ranxin Hou},
-  title = {Is OpenVLA Truly Robust? A Systematic Evaluation of Positional Robustness},
-  booktitle = {Proceedings of the 14th International Joint Conference on Natural Language Processing and the 4th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics},
-  year = {2025},
-  pages = {1--6},
-  url = {https://aclanthology.org/2025.ijcnlp-short.1}
-}</code></pre></div>
-</li><li class="pub" data-topic="Federated RL" data-search="a fast federated reinforcement learning approach with phased weight-adjustment technique yiran pang zhen ni xiangnan zhong neurocomputing neurocomputing federated rl federated reinforcement learning, aggregation coefficient, communication efficiency, convergence speed, environment heterogeneity, value-clipping strategy 2025">
-  <div class="pub-tags"><span class="badge">Neurocomputing</span><span class="pub-topic">Federated RL</span></div>
-  <h3 class="pub-title"><a href="https://www.sciencedirect.com/science/article/pii/S092523122500222X" target="_blank" rel="noopener">A fast federated reinforcement learning approach with phased weight-adjustment technique</a></h3>
-  <p class="pub-authors"><strong>Yiran Pang</strong>, Zhen Ni, Xiangnan Zhong</p>
-  <p class="pub-venue"><span class="pub-venue-name">Neurocomputing</span>, vol. 626, 129550, 2025</p>
-  <div class="pub-actions"><button type="button" class="chip" data-toggle="abs-PANG2025129550" aria-expanded="false" aria-controls="abs-PANG2025129550">Abstract</button><button type="button" class="chip" data-toggle="bib-PANG2025129550" aria-expanded="false" aria-controls="bib-PANG2025129550">BibTeX</button><a href="https://www.sciencedirect.com/science/article/pii/S092523122500222X" class="chip" target="_blank" rel="noopener">Paper</a><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=0E9U9HIAAAAJ&amp;citation_for_view=0E9U9HIAAAAJ:eQOLeE2rZwMC" class="chip chip-quiet" target="_blank" rel="noopener">Cited by 10</a></div>
-  <div class="pub-panel" id="abs-PANG2025129550" hidden><p>Federated reinforcement learning (FRL) enables multiple agents to learn collaboratively without directly sharing their local data. This method addresses the data privacy concerns in the distributed systems. However, FRL faces challenges such as high communication costs, since it requires extensive interactions to achieve satisfied performance. Therefore, this paper develops a fast FRL method with a dynamic aggregation coefficient to reduce the communication load during the learning process. Diverging from traditional FRL techniques which rely on static averaging, our approach begins by setting the initial aggregation coefficient to the logarithm of the number of participating agents. This elevation can enhance the early integration of updates from distributed agents and facilitate a rapid initial learning phase. As communications progress, the aggregation coefficient linearly decreases, transitioning to an average aggregation by the end of the specified interval. This gradual reduction aligns individual learning updates more closely over time, shifting towards a unified global learning model. Furthermore, we implement a value-clipping strategy to constrain global updates within a predefined safe range, thus safeguarding against the potential overflow issues. The aggregation coefficient stabilizes after the initial aggressive integration phase to ensure the training stability. The boundedness analysis of the model aggregation confirms that, despite the high initial coefficient, the parameters of the global model remain within the manageable limits on the FRL server. This strategy is applicable to both tabular and deep learning methods. We validate the designed algorithm on navigation and control tasks, including heterogeneous environments where distinct state transitions and dynamics are designed for each agent. The experimental results demonstrate that our proposed approach achieves faster convergence across various environments.</p></div><div class="pub-panel pub-bibtex" id="bib-PANG2025129550" hidden><button type="button" class="copy" data-copy="bib-PANG2025129550">Copy</button><pre><code>@article{PANG2025129550,
-  title = {A fast federated reinforcement learning approach with phased weight-adjustment technique},
-  journal = {Neurocomputing},
-  volume = {626},
-  pages = {129550},
-  year = {2025},
-  issn = {0925-2312},
-  doi = {10.1016/j.neucom.2025.129550},
-  url = {https://www.sciencedirect.com/science/article/pii/S092523122500222X},
-  author = {Yiran Pang and Zhen Ni and Xiangnan Zhong}
-}</code></pre></div>
-</li><li class="pub" data-topic="Federated Learning" data-search="federated learning for crowd counting in smart surveillance systems yiran pang zhen ni xiangnan zhong ieee internet of things journal iot-j federated learning surveillance;data models;task analysis;servers;training;internet of things;data privacy;convolutional neural networks (cnns);crowd counting;data partition;federated learning (fl);non-independent and identically distributed (non-iid) partitioning benchmarks;smart surveillance system 2024">
-  <div class="pub-tags"><span class="badge">IoT-J</span><span class="pub-topic">Federated Learning</span></div>
-  <h3 class="pub-title"><a href="https://doi.org/10.1109/JIOT.2023.3305933" target="_blank" rel="noopener">Federated Learning for Crowd Counting in Smart Surveillance Systems</a></h3>
-  <p class="pub-authors"><strong>Yiran Pang</strong>, Zhen Ni, Xiangnan Zhong</p>
-  <p class="pub-venue"><span class="pub-venue-name">IEEE Internet of Things Journal</span>, 11(3), 5200–5209, 2024</p>
-  <div class="pub-actions"><button type="button" class="chip" data-toggle="abs-10221866" aria-expanded="false" aria-controls="abs-10221866">Abstract</button><button type="button" class="chip" data-toggle="bib-10221866" aria-expanded="false" aria-controls="bib-10221866">BibTeX</button><a href="https://doi.org/10.1109/JIOT.2023.3305933" class="chip" target="_blank" rel="noopener">Paper</a><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=0E9U9HIAAAAJ&amp;citation_for_view=0E9U9HIAAAAJ:2osOgNQ5qMEC" class="chip chip-quiet" target="_blank" rel="noopener">Cited by 52</a></div>
-  <div class="pub-panel" id="abs-10221866" hidden><p>Crowd counting in smart surveillance systems plays a crucial role in Internet of Things (IoT) and smart cities, and can affect various aspects, such as public safety, crowd management, and urban planning. Using surveillance data to centrally train a crowd counting model raises significant privacy concerns. Traditional methods try to alleviate the concern by reducing the focus on individuals, but the concern still needs to be thoroughly resolved. In this work, we develop a horizontal federated learning (HFL) framework to train the crowd counting models which can preserve privacy simultaneously. This framework enables the smart surveillance system to learn from model aggregation without accessing the private data stored on local devices. Therefore, it eliminates the need for video data transmission, reduces communication costs, and avoids raw data leakage. Due to the lack of federated learning (FL) crowd counting data sets, we design four non-independent and identically distributed (non-IID) partitioning strategies, including feature-skew, quantity-skew, scene-skew, and time-skew, to simulate real-world FL scenarios. In addition, we present an efficient fully convolutional network (e-FCN) for each client to demonstrate the practical applicability of the proposed framework. The e-FCN adopts an encoder-decoder architecture with fewer parameters, making it communication-friendly and easier to train. This design can achieve competitive performance compared to more complex models in surveillance crowd counting in literature. Finally, we evaluate the proposed HFL framework with e-FCN under our skew strategies on multiple real-world data sets, including crowd surveillance, ShanghaiTech PartB, WorldExpo’10, FDST, CityUHK-X, UCSD, and MALL. Extensive experiments allow us to present our developed Federated Crowd Counting benchmark as a reference for future research and provide guidance for FL algorithm selection in smart surveillance system deployment.</p></div><div class="pub-panel pub-bibtex" id="bib-10221866" hidden><button type="button" class="copy" data-copy="bib-10221866">Copy</button><pre><code>@article{10221866,
-  author = {Pang, Yiran and Ni, Zhen and Zhong, Xiangnan},
-  journal = {IEEE Internet of Things Journal},
-  title = {Federated Learning for Crowd Counting in Smart Surveillance Systems},
-  year = {2024},
-  volume = {11},
-  number = {3},
-  pages = {5200-5209},
-  doi = {10.1109/JIOT.2023.3305933},
-  issn = {2327-4662},
-  month = {Feb}
-}</code></pre></div>
-</li></ol></div>
+</article><article class="card">
+  <div class="card-media"><img src="/assets/img/cards/pfeddb.png?v=fd85ed1b" alt="The pFedDB architecture: a single-branch model in phase 1; in phase 2, a shared branch between the private branches of two clients." loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <div class="card-head">
+      <p class="card-meta"><span class="badge">AAAI 2026</span><span class="pub-topic">Federated Learning</span></p>
+      <h3 class="card-name"><a href="/projects/pfeddb/">pFedDB</a></h3>
+      <p class="card-title">Decoupling Shared and Personalized Knowledge: A Dual-Branch Federated Learning Framework for Multi-Domain with Non-IID Data</p>
+      <p class="card-authors"><strong>Yiran Pang</strong>, Zhen Ni, Xiangnan Zhong</p>
+    </div>
+    <div class="card-text">
+      <p class="card-summary">A dual-branch model with a two-phase training protocol. Only the shared branch is aggregated, so the server never overwrites what a client has learned about its own domain.</p>
+      <ul class="card-points"><li>Every client beats its own single-domain baseline, on all 19 domains tested</li><li>30–37% fewer bytes sent per communication round</li></ul>
+      <p class="card-links"><span class="card-go">Project page <span aria-hidden="true">→</span></span><a href="/assets/pdf/papers/pfeddb-aaai-2026.pdf" class="card-link">Paper</a><a href="https://ojs.aaai.org/index.php/AAAI/article/view/39660" class="card-link" target="_blank" rel="noopener">Publisher</a><a href="https://github.com/yiranpang/pFedDB" class="card-link" target="_blank" rel="noopener">Code</a></p>
+    </div>
+  </div>
+</article><article class="card">
+  <div class="card-media card-media-cover"><img src="/assets/img/cards/openvla.jpg?v=c90374e4" alt="Two evaluation scenes with a robot arm, a basket and numbered object positions: the default layout with distractor objects, and the target object alone." loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <div class="card-head">
+      <p class="card-meta"><span class="badge">IJCNLP–AACL 2025</span><span class="pub-topic">Embodied AI</span></p>
+      <h3 class="card-name card-name-long"><a href="/assets/pdf/papers/openvla-positional-robustness-ijcnlp-aacl-2025.pdf">Is OpenVLA Truly Robust? A Systematic Evaluation of Positional Robustness</a></h3>
+      
+      <p class="card-authors"><strong>Yiran Pang</strong><sup>*</sup>, Yiheng Zhao<sup>*</sup>, Zhuopu Zhou, Tingkai Hu, Ranxin Hou <span class="pub-footnote"><sup>*</sup>equal contribution</span></p>
+    </div>
+    <div class="card-text">
+      <p class="card-summary">A protocol for testing whether a vision-language-action policy still finds the target object after it has been moved, applied to OpenVLA.</p>
+      <ul class="card-points"><li>OpenVLA succeeds only when the target is at one of the two positions seen in training</li><li>Even there success never exceeds 50%: the arm reaches for one of the two memorized positions at random</li></ul>
+      <p class="card-links"><span class="card-go">Paper <span aria-hidden="true">→</span></span><a href="https://aclanthology.org/2025.ijcnlp-short.1" class="card-link" target="_blank" rel="noopener">Publisher</a></p>
+    </div>
+  </div>
+</article><article class="card">
+  <div class="card-media"><img src="/assets/img/cards/p2maze.jpg?v=cb094e7b" alt="The simulated maze in Gazebo next to the matching physical maze." loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <div class="card-head">
+      <p class="card-meta"><span class="badge">SoutheastCon 2026</span><span class="pub-topic">Embodied AI</span></p>
+      <h3 class="card-name"><a href="https://github.com/yiranpang/P2Maze" target="_blank" rel="noopener">P2Maze</a></h3>
+      <p class="card-title">A Protocol-Paired Sim-to-Real Robot Maze Navigation Dataset for Zero-Shot Transfer and Few-Shot Adaptation</p>
+      <p class="card-authors"><strong>Yiran Pang</strong><sup>*</sup>, Wen-Chung (Andy) Cheng<sup>*</sup>, Zhen Ni, Xiangnan Zhong <span class="pub-footnote"><sup>*</sup>equal contribution</span></p>
+    </div>
+    <div class="card-text">
+      <p class="card-summary">Paired offline trajectories from a Gazebo simulation and a physically matched TurtleBot3 maze, with a benchmark for zero-shot transfer and few-shot real-world adaptation.</p>
+      <ul class="card-points"><li>1,892 simulated and 1,227 real-robot episodes behind identical interfaces</li><li>Benchmarks zero-shot transfer, few-shot adaptation, and robustness to LiDAR corruption</li></ul>
+      <p class="card-links"><span class="card-go">Dataset on GitHub <span aria-hidden="true">→</span></span><a href="https://doi.org/10.1109/SoutheastCon63549.2026.11476499" class="card-link" target="_blank" rel="noopener">Paper</a></p>
+    </div>
+  </div>
+</article><article class="card">
+  <div class="card-media card-media-cover"><img src="/assets/img/cards/zetesis.jpg?v=d99cbc31" alt="The Zetesis AI home page: Accelerating scientific discovery." loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <div class="card-head">
+      <p class="card-meta"><span class="badge">Research collective</span></p>
+      <h3 class="card-name"><a href="https://zetesisai.github.io/" target="_blank" rel="noopener">Zetesis AI</a></h3>
+      <p class="card-title">Open research on autonomous intelligence</p>
+      
+    </div>
+    <div class="card-text">
+      <p class="card-summary">An open research collective building reliable autonomous multi-agent research systems. Recent work measures the creativity of frontier LLMs in automated research.</p>
+      
+      <p class="card-links"><span class="card-go">Website <span aria-hidden="true">→</span></span></p>
+    </div>
+  </div>
+</article></div></div>
   </div>
 </section><section class="band ">
   <div class="wrap rail-grid">

@@ -18,7 +18,7 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}})()</script>
-<link rel="stylesheet" href="/style.css?v=4e40b89e">
+<link rel="stylesheet" href="/style.css?v=8eb835d6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,33 +33,84 @@
   </div>
 </header>
 <main id="main">
-<header class="page-head"><div class="wrap"><h1>Projects</h1><p class="page-lead">Research projects with their own pages, followed by earlier research and engineering work.</p></div></header><section class="band ">
+<header class="page-head"><div class="wrap"><h1>Projects</h1><p class="page-lead">Selected research with its papers, pages, code and data, followed by earlier research and engineering work.</p></div></header><section class="band ">
   <div class="wrap rail-grid">
-    <div class="rail"><h2>Project pages</h2></div>
+    <div class="rail"><h2>Selected work</h2></div>
     <div class="rail-body"><div class="cards"><article class="card">
-  <span class="badge">NeurIPS 2026</span>
-  <h3 class="card-name"><a href="https://yiranpang.github.io/GAdapHeadFRL/" target="_blank" rel="noopener">GAdapHeadFRL</a></h3>
-  <p class="card-title">Grouped Adaptive Head Mixing for Personalized Multi-Task Federated Reinforcement Learning</p>
-  <p class="card-summary">Agents with different tasks learn together by exchanging model parameters, never trajectories. Each agent decides with whom to share its task head, and how much.</p>
-  <p class="card-links"><span class="card-go">Project page <span aria-hidden="true">→</span></span></p>
+  <div class="card-media"><img src="/assets/img/cards/gadapheadfrl.png?v=2a6e62a1" alt="System overview of GAdapHeadFRL: an initial probing phase in which the server groups agents by task signature, then a main training phase with group prototypes and adaptive head mixing." loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <div class="card-head">
+      <p class="card-meta"><span class="badge">NeurIPS 2026</span><span class="pub-topic">Federated RL</span></p>
+      <h3 class="card-name"><a href="https://yiranpang.github.io/GAdapHeadFRL/" target="_blank" rel="noopener">GAdapHeadFRL</a></h3>
+      <p class="card-title">Grouped Adaptive Head Mixing for Personalized Multi-Task Federated Reinforcement Learning</p>
+      <p class="card-authors"><strong>Yiran Pang</strong>, Zhen Ni, Dimitris Pados, Xiangnan Zhong</p>
+    </div>
+    <div class="card-text">
+      <p class="card-summary">Agents with different tasks learn together by exchanging model parameters, never trajectories. Each agent decides with whom to share its task head, and how much.</p>
+      <ul class="card-points"><li>Up to 24.5% relative improvement on MiniGrid over personalized multi-task FRL baselines</li><li>Converged-task ratio up from 50.0% to 72.9% over the personalized baseline</li><li>Evaluated on MiniGrid (up to 12 tasks) and MetaWorld (up to 50 tasks)</li></ul>
+      <p class="card-links"><span class="card-go">Project page <span aria-hidden="true">→</span></span><a href="/assets/pdf/papers/gadapheadfrl-neurips-2026.pdf" class="card-link">Paper</a></p>
+    </div>
+  </div>
 </article><article class="card">
-  <span class="badge">AAAI 2026</span>
-  <h3 class="card-name"><a href="/projects/pfeddb/">pFedDB</a></h3>
-  <p class="card-title">Decoupling Shared and Personalized Knowledge: A Dual-Branch Federated Learning Framework for Multi-Domain with Non-IID Data</p>
-  <p class="card-summary">A dual-branch model with a two-phase training protocol. Only the shared branch is aggregated, so the server never overwrites what a client has learned about its own domain.</p>
-  <p class="card-links"><span class="card-go">Project page <span aria-hidden="true">→</span></span><a href="https://github.com/yiranpang/pFedDB" class="card-link" target="_blank" rel="noopener">Code</a><a href="https://ojs.aaai.org/index.php/AAAI/article/view/39660" class="card-link" target="_blank" rel="noopener">Paper</a></p>
+  <div class="card-media"><img src="/assets/img/cards/pfeddb.png?v=fd85ed1b" alt="The pFedDB architecture: a single-branch model in phase 1; in phase 2, a shared branch between the private branches of two clients." loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <div class="card-head">
+      <p class="card-meta"><span class="badge">AAAI 2026</span><span class="pub-topic">Federated Learning</span></p>
+      <h3 class="card-name"><a href="/projects/pfeddb/">pFedDB</a></h3>
+      <p class="card-title">Decoupling Shared and Personalized Knowledge: A Dual-Branch Federated Learning Framework for Multi-Domain with Non-IID Data</p>
+      <p class="card-authors"><strong>Yiran Pang</strong>, Zhen Ni, Xiangnan Zhong</p>
+    </div>
+    <div class="card-text">
+      <p class="card-summary">A dual-branch model with a two-phase training protocol. Only the shared branch is aggregated, so the server never overwrites what a client has learned about its own domain.</p>
+      <ul class="card-points"><li>Every client beats its own single-domain baseline, on all 19 domains tested</li><li>30–37% fewer bytes sent per communication round</li></ul>
+      <p class="card-links"><span class="card-go">Project page <span aria-hidden="true">→</span></span><a href="/assets/pdf/papers/pfeddb-aaai-2026.pdf" class="card-link">Paper</a><a href="https://ojs.aaai.org/index.php/AAAI/article/view/39660" class="card-link" target="_blank" rel="noopener">Publisher</a><a href="https://github.com/yiranpang/pFedDB" class="card-link" target="_blank" rel="noopener">Code</a></p>
+    </div>
+  </div>
 </article><article class="card">
-  <span class="badge">SoutheastCon 2026</span>
-  <h3 class="card-name"><a href="https://github.com/yiranpang/P2Maze" target="_blank" rel="noopener">P2Maze</a></h3>
-  <p class="card-title">A Protocol-Paired Sim-to-Real Robot Maze Navigation Dataset for Zero-Shot Transfer and Few-Shot Adaptation</p>
-  <p class="card-summary">Paired offline trajectories from a Gazebo simulation and a physically matched TurtleBot3 maze, with a benchmark for zero-shot transfer and few-shot real-world adaptation.</p>
-  <p class="card-links"><span class="card-go">Dataset on GitHub <span aria-hidden="true">→</span></span></p>
+  <div class="card-media card-media-cover"><img src="/assets/img/cards/openvla.jpg?v=c90374e4" alt="Two evaluation scenes with a robot arm, a basket and numbered object positions: the default layout with distractor objects, and the target object alone." loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <div class="card-head">
+      <p class="card-meta"><span class="badge">IJCNLP–AACL 2025</span><span class="pub-topic">Embodied AI</span></p>
+      <h3 class="card-name card-name-long"><a href="/assets/pdf/papers/openvla-positional-robustness-ijcnlp-aacl-2025.pdf">Is OpenVLA Truly Robust? A Systematic Evaluation of Positional Robustness</a></h3>
+      
+      <p class="card-authors"><strong>Yiran Pang</strong><sup>*</sup>, Yiheng Zhao<sup>*</sup>, Zhuopu Zhou, Tingkai Hu, Ranxin Hou <span class="pub-footnote"><sup>*</sup>equal contribution</span></p>
+    </div>
+    <div class="card-text">
+      <p class="card-summary">A protocol for testing whether a vision-language-action policy still finds the target object after it has been moved, applied to OpenVLA.</p>
+      <ul class="card-points"><li>OpenVLA succeeds only when the target is at one of the two positions seen in training</li><li>Even there success never exceeds 50%: the arm reaches for one of the two memorized positions at random</li></ul>
+      <p class="card-links"><span class="card-go">Paper <span aria-hidden="true">→</span></span><a href="https://aclanthology.org/2025.ijcnlp-short.1" class="card-link" target="_blank" rel="noopener">Publisher</a></p>
+    </div>
+  </div>
 </article><article class="card">
-  <span class="badge">Research collective</span>
-  <h3 class="card-name"><a href="https://zetesisai.github.io/" target="_blank" rel="noopener">Zetesis AI</a></h3>
-  <p class="card-title">Open research on autonomous intelligence</p>
-  <p class="card-summary">An open research collective building reliable autonomous multi-agent research systems. Recent work measures the creativity of frontier LLMs in automated research.</p>
-  <p class="card-links"><span class="card-go">Website <span aria-hidden="true">→</span></span></p>
+  <div class="card-media"><img src="/assets/img/cards/p2maze.jpg?v=cb094e7b" alt="The simulated maze in Gazebo next to the matching physical maze." loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <div class="card-head">
+      <p class="card-meta"><span class="badge">SoutheastCon 2026</span><span class="pub-topic">Embodied AI</span></p>
+      <h3 class="card-name"><a href="https://github.com/yiranpang/P2Maze" target="_blank" rel="noopener">P2Maze</a></h3>
+      <p class="card-title">A Protocol-Paired Sim-to-Real Robot Maze Navigation Dataset for Zero-Shot Transfer and Few-Shot Adaptation</p>
+      <p class="card-authors"><strong>Yiran Pang</strong><sup>*</sup>, Wen-Chung (Andy) Cheng<sup>*</sup>, Zhen Ni, Xiangnan Zhong <span class="pub-footnote"><sup>*</sup>equal contribution</span></p>
+    </div>
+    <div class="card-text">
+      <p class="card-summary">Paired offline trajectories from a Gazebo simulation and a physically matched TurtleBot3 maze, with a benchmark for zero-shot transfer and few-shot real-world adaptation.</p>
+      <ul class="card-points"><li>1,892 simulated and 1,227 real-robot episodes behind identical interfaces</li><li>Benchmarks zero-shot transfer, few-shot adaptation, and robustness to LiDAR corruption</li></ul>
+      <p class="card-links"><span class="card-go">Dataset on GitHub <span aria-hidden="true">→</span></span><a href="https://doi.org/10.1109/SoutheastCon63549.2026.11476499" class="card-link" target="_blank" rel="noopener">Paper</a></p>
+    </div>
+  </div>
+</article><article class="card">
+  <div class="card-media card-media-cover"><img src="/assets/img/cards/zetesis.jpg?v=d99cbc31" alt="The Zetesis AI home page: Accelerating scientific discovery." loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <div class="card-head">
+      <p class="card-meta"><span class="badge">Research collective</span></p>
+      <h3 class="card-name"><a href="https://zetesisai.github.io/" target="_blank" rel="noopener">Zetesis AI</a></h3>
+      <p class="card-title">Open research on autonomous intelligence</p>
+      
+    </div>
+    <div class="card-text">
+      <p class="card-summary">An open research collective building reliable autonomous multi-agent research systems. Recent work measures the creativity of frontier LLMs in automated research.</p>
+      
+      <p class="card-links"><span class="card-go">Website <span aria-hidden="true">→</span></span></p>
+    </div>
+  </div>
 </article></div></div>
   </div>
 </section><section class="band ">
