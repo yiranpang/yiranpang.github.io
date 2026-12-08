@@ -6,19 +6,19 @@
 <title>pFedDB: Decoupling Shared and Personalized Knowledge | Yiran Pang</title>
 <meta name="description" content="pFedDB is a dual-branch federated learning framework for multi-domain, non-IID data (AAAI 2026). Only the shared branch is aggregated, so each client&#x27;s private branch is never overwritten.">
 <meta name="author" content="Yiran Pang">
-<link rel="canonical" href="https://yiranpang.github.io/projects/pfeddb/">
+<link rel="canonical" href="https://yiranpang.com/projects/pfeddb/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yiran Pang">
 <meta property="og:title" content="pFedDB: Decoupling Shared and Personalized Knowledge | Yiran Pang">
 <meta property="og:description" content="pFedDB is a dual-branch federated learning framework for multi-domain, non-IID data (AAAI 2026). Only the shared branch is aggregated, so each client&#x27;s private branch is never overwritten.">
-<meta property="og:url" content="https://yiranpang.github.io/projects/pfeddb/">
-<meta property="og:image" content="https://yiranpang.github.io/assets/img/prof_pic.jpg">
+<meta property="og:url" content="https://yiranpang.com/projects/pfeddb/">
+<meta property="og:image" content="https://yiranpang.com/assets/img/prof_pic.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}})()</script>
-<link rel="stylesheet" href="/style.css?v=8eb835d6">
+<link rel="stylesheet" href="/style.css?v=db16d56a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,8 @@
   </div>
 </header>
 <main id="main">
-<!-- Project page for pFedDB (AAAI 2026). Numbers are taken from the paper: Tables 1, 2 and 5, and Figures 3 to 6. -->
+<!-- Project page for pFedDB (AAAI 2026). Numbers are taken from the paper: Tables 1, 2 and 5, and Figures 3 to 6.
+     The sample images under the hero are the ones in Figure 1. -->
 
 <section class="project-hero">
   <div class="wrap">
@@ -51,6 +52,32 @@
       <a class="btn" href="https://github.com/yiranpang/pFedDB/blob/main/assets/Appendix.pdf" target="_blank" rel="noopener">Appendix</a>
       <a class="btn" href="#cite">BibTeX</a>
     </p>
+    <figure class="setting">
+      <div class="setting-server"><strong>Server</strong> aggregates the shared branch only</div>
+      <div class="setting-clients">
+        <div class="client">
+          <svg aria-hidden="true" width="14" height="36" viewBox="0 0 14 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v32M2.5 6.5 7 2l4.5 4.5M2.5 29.5 7 34l4.5-4.5"/></svg>
+          <img src="/assets/img/pfeddb/domain-clipart.jpg" width="480" height="600" alt="Clip-art drawings of an airplane, an alarm clock and a backpack">
+          <p class="client-label"><span>Client 1</span>Clipart</p>
+        </div>
+        <div class="client">
+          <svg aria-hidden="true" width="14" height="36" viewBox="0 0 14 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v32M2.5 6.5 7 2l4.5 4.5M2.5 29.5 7 34l4.5-4.5"/></svg>
+          <img src="/assets/img/pfeddb/domain-infograph.jpg" width="480" height="600" alt="Infographics about an airplane, an alarm clock and a backpack">
+          <p class="client-label"><span>Client 2</span>Infograph</p>
+        </div>
+        <div class="client">
+          <svg aria-hidden="true" width="14" height="36" viewBox="0 0 14 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v32M2.5 6.5 7 2l4.5 4.5M2.5 29.5 7 34l4.5-4.5"/></svg>
+          <img src="/assets/img/pfeddb/domain-real.jpg" width="480" height="600" alt="Photos of an airplane, an alarm clock and a backpack">
+          <p class="client-label"><span>Client 3</span>Real</p>
+        </div>
+        <div class="client">
+          <svg aria-hidden="true" width="14" height="36" viewBox="0 0 14 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v32M2.5 6.5 7 2l4.5 4.5M2.5 29.5 7 34l4.5-4.5"/></svg>
+          <img src="/assets/img/pfeddb/domain-quickdraw.jpg" width="480" height="600" alt="Quick line sketches of an airplane, an alarm clock and a backpack">
+          <p class="client-label"><span>… Client N</span>Quickdraw</p>
+        </div>
+      </div>
+      <figcaption>One domain per client. The same three classes look nothing alike as clip art, infographics, photos and quick sketches (DomainNet samples from Figure 1 of the paper). The images stay on the client, and so does its private branch.</figcaption>
+    </figure>
   </div>
 </section>
 

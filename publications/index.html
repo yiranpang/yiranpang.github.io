@@ -6,19 +6,19 @@
 <title>Publications | Yiran Pang</title>
 <meta name="description" content="Publications by Yiran Pang.">
 <meta name="author" content="Yiran Pang">
-<link rel="canonical" href="https://yiranpang.github.io/publications/">
+<link rel="canonical" href="https://yiranpang.com/publications/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yiran Pang">
 <meta property="og:title" content="Publications | Yiran Pang">
 <meta property="og:description" content="Publications by Yiran Pang.">
-<meta property="og:url" content="https://yiranpang.github.io/publications/">
-<meta property="og:image" content="https://yiranpang.github.io/assets/img/prof_pic.jpg">
+<meta property="og:url" content="https://yiranpang.com/publications/">
+<meta property="og:image" content="https://yiranpang.com/assets/img/prof_pic.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}})()</script>
-<link rel="stylesheet" href="/style.css?v=8eb835d6">
+<link rel="stylesheet" href="/style.css?v=db16d56a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +44,7 @@
   <h3 class="pub-title"><a href="/assets/pdf/papers/gadapheadfrl-neurips-2026.pdf">Grouped Adaptive Head Mixing for Personalized Multi-Task Federated Reinforcement Learning</a></h3>
   <p class="pub-authors"><strong>Yiran Pang</strong>, Zhen Ni, Dimitris Pados, Xiangnan Zhong</p>
   <p class="pub-venue"><span class="pub-venue-name">Advances in Neural Information Processing Systems (NeurIPS)</span>, 2026</p>
-  <div class="pub-actions"><button type="button" class="chip" data-toggle="abs-Pang2026NeurIPS" aria-expanded="false" aria-controls="abs-Pang2026NeurIPS">Abstract</button><button type="button" class="chip" data-toggle="bib-Pang2026NeurIPS" aria-expanded="false" aria-controls="bib-Pang2026NeurIPS">BibTeX</button><a href="/assets/pdf/papers/gadapheadfrl-neurips-2026.pdf" class="chip">Paper</a><a href="https://yiranpang.github.io/GAdapHeadFRL/" class="chip" target="_blank" rel="noopener">Project page</a></div>
+  <div class="pub-actions"><button type="button" class="chip" data-toggle="abs-Pang2026NeurIPS" aria-expanded="false" aria-controls="abs-Pang2026NeurIPS">Abstract</button><button type="button" class="chip" data-toggle="bib-Pang2026NeurIPS" aria-expanded="false" aria-controls="bib-Pang2026NeurIPS">BibTeX</button><a href="/assets/pdf/papers/gadapheadfrl-neurips-2026.pdf" class="chip">Paper</a><a href="https://yiranpang.com/GAdapHeadFRL/" class="chip" target="_blank" rel="noopener">Project page</a></div>
   <div class="pub-panel" id="abs-Pang2026NeurIPS" hidden><p>Multi-task reinforcement learning (MT-RL) trains a single agent to solve multiple tasks by leveraging shared knowledge across task domains. However, most MT-RL methods assume centralized access to task data, making them impractical for privacy-sensitive or large-scale distributed settings. Multi-task federated reinforcement learning (MT-FRL) mitigates this issue by enabling agents to collaborate through shared models rather than raw trajectories, but often suffers from unstable performance under task heterogeneity, negative transfer, and imbalanced learning across tasks. A fundamental question in MT-FRL is how each agent should decide with whom to share skills and how strongly to rely on shared knowledge. To answer this question, we propose GAdapHeadFRL, a personalized MT-FRL framework based on geometry-aware grouping and adaptive decision-layer task-head mixing. First, we decompose the local Bellman residual into representation and task-head estimation errors, and derive a closed-form optimal sharing strength governed by task mismatch and estimation uncertainty. Second, we instantiate this insight by identifying compatible client groups from local updated geometry, constructing group-specific task-head prototypes, and dynamically mixing them with local heads using lightweight practical proxies. Experiments on heterogeneous benchmarks, including MiniGrid (up to 12 tasks) and MetaWorld (up to 50 tasks), show that GAdapHeadFRL consistently outperforms state-of-the-art personalized MT-FRL baselines. It achieves up to 24.5% relative improvement on MiniGrid, increases the converged-task ratio from 50.0% to 72.9% over the personalized baseline. In addition, the proposed method reduces the average performance standard deviation by over 50% compared with centralized MT-RL references. These results demonstrate that geometry-aware grouping and adaptive task-head mixing provide an effective and scalable principle for heterogeneous MT-FRL.</p></div><div class="pub-panel pub-bibtex" id="bib-Pang2026NeurIPS" hidden><button type="button" class="copy" data-copy="bib-Pang2026NeurIPS">Copy</button><pre><code>@inproceedings{Pang2026NeurIPS,
   author = {Pang, Yiran and Ni, Zhen and Pados, Dimitris and Zhong, Xiangnan},
   title = {Grouped Adaptive Head Mixing for Personalized Multi-Task Federated Reinforcement Learning},
