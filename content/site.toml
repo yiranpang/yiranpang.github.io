@@ -4,7 +4,8 @@
 #   [text](https://example.com)   link
 #   **text**                      bold
 #   *text*                        italic
-# Publications are not here: they come from papers.bib.
+# Publications are not here: they come from papers.bib. A [[projects]] card can
+# point at one with `paper = "<key>"`.
 
 [site]
 url = "https://yiranpang.github.io"
@@ -69,51 +70,84 @@ year = "2021"
 title = "National Mathematical Contest in Modeling, 2nd Prize"
 
 # ---------------------------------------------------------------------------
-# Projects with their own page. These are the cards on the home page and at
-# the top of /projects/. `url` is where the card goes: a page on this site
-# (see [[pages]] below), another GitHub Pages site, or a repository.
-# Set `featured = false` to keep a card off the home page.
+# Selected work: the illustrated cards on the home page and at the top of
+# /projects/. A card is a paper, a project, or both.
+#
+#   paper      key of an entry in papers.bib. The card takes its title, authors,
+#              venue tag, links (Paper, Project page, Code, Dataset) and
+#              citation count from that entry.
+#   name       short name, drawn large. Without it the title is the heading.
+#   tag, title needed only when there is no `paper`.
+#   summary    one or two sentences.
+#   points     optional short facts listed under the summary.
+#   image      required. A figure under static/, about 2:1. `image_fit = "cover"`
+#              fills the frame (photos); the default shows the whole figure on
+#              white (diagrams). `image_alt` describes it for screen readers.
+#   url        where the card goes. Default: the paper's project page, else the
+#              paper itself. `url_label` names it.
+#   links      extra links: [{ label = "...", url = "..." }]
+#   featured   false keeps the card off the home page.
+#
+# With an odd number of cards the first one is drawn wide.
 # ---------------------------------------------------------------------------
 
 [[projects]]
 name = "GAdapHeadFRL"
-tag = "NeurIPS 2026"
-title = "Grouped Adaptive Head Mixing for Personalized Multi-Task Federated Reinforcement Learning"
+paper = "Pang2026NeurIPS"
 summary = "Agents with different tasks learn together by exchanging model parameters, never trajectories. Each agent decides with whom to share its task head, and how much."
-url = "https://yiranpang.github.io/GAdapHeadFRL/"
-url_label = "Project page"
-featured = true
+points = [
+  "Up to 24.5% relative improvement on MiniGrid over personalized multi-task FRL baselines",
+  "Converged-task ratio up from 50.0% to 72.9% over the personalized baseline",
+  "Evaluated on MiniGrid (up to 12 tasks) and MetaWorld (up to 50 tasks)",
+]
+image = "/assets/img/cards/gadapheadfrl.png"
+image_alt = "System overview of GAdapHeadFRL: an initial probing phase in which the server groups agents by task signature, then a main training phase with group prototypes and adaptive head mixing."
 
 [[projects]]
 name = "pFedDB"
-tag = "AAAI 2026"
-title = "Decoupling Shared and Personalized Knowledge: A Dual-Branch Federated Learning Framework for Multi-Domain with Non-IID Data"
+paper = "Pang2026AAAI"
 summary = "A dual-branch model with a two-phase training protocol. Only the shared branch is aggregated, so the server never overwrites what a client has learned about its own domain."
-url = "/projects/pfeddb/"
-url_label = "Project page"
-featured = true
-links = [
-  { label = "Code", url = "https://github.com/yiranpang/pFedDB" },
-  { label = "Paper", url = "https://ojs.aaai.org/index.php/AAAI/article/view/39660" },
+points = [
+  "Every client beats its own single-domain baseline, on all 19 domains tested",
+  "30–37% fewer bytes sent per communication round",
 ]
+image = "/assets/img/cards/pfeddb.png"
+image_alt = "The pFedDB architecture: a single-branch model in phase 1; in phase 2, a shared branch between the private branches of two clients."
+
+[[projects]]
+paper = "Pang2025IJCNLP"
+summary = "A protocol for testing whether a vision-language-action policy still finds the target object after it has been moved, applied to OpenVLA."
+points = [
+  "OpenVLA succeeds only when the target is at one of the two positions seen in training",
+  "Even there success never exceeds 50%: the arm reaches for one of the two memorized positions at random",
+]
+image = "/assets/img/cards/openvla.jpg"
+image_fit = "cover"
+image_alt = "Two evaluation scenes with a robot arm, a basket and numbered object positions: the default layout with distractor objects, and the target object alone."
 
 [[projects]]
 name = "P2Maze"
-tag = "SoutheastCon 2026"
-title = "A Protocol-Paired Sim-to-Real Robot Maze Navigation Dataset for Zero-Shot Transfer and Few-Shot Adaptation"
+paper = "Pang2026P2Maze"
 summary = "Paired offline trajectories from a Gazebo simulation and a physically matched TurtleBot3 maze, with a benchmark for zero-shot transfer and few-shot real-world adaptation."
+points = [
+  "1,892 simulated and 1,227 real-robot episodes behind identical interfaces",
+  "Benchmarks zero-shot transfer, few-shot adaptation, and robustness to LiDAR corruption",
+]
+image = "/assets/img/cards/p2maze.jpg"
+image_alt = "The simulated maze in Gazebo next to the matching physical maze."
 url = "https://github.com/yiranpang/P2Maze"
 url_label = "Dataset on GitHub"
-featured = true
 
 [[projects]]
 name = "Zetesis AI"
 tag = "Research collective"
 title = "Open research on autonomous intelligence"
 summary = "An open research collective building reliable autonomous multi-agent research systems. Recent work measures the creativity of frontier LLMs in automated research."
+image = "/assets/img/cards/zetesis.jpg"
+image_fit = "cover"
+image_alt = "The Zetesis AI home page: Accelerating scientific discovery."
 url = "https://zetesisai.github.io/"
 url_label = "Website"
-featured = true
 
 # ---------------------------------------------------------------------------
 # Projects without a page of their own, listed below the cards on /projects/.

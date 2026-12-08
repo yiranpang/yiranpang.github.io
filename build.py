@@ -40,7 +40,7 @@ NAV = [
 # BibTeX fields that drive the site but do not belong in an exported citation.
 SITE_ONLY_FIELDS = {
     "abbr", "abstract", "arxiv", "code", "dataset", "equal_contrib", "google_scholar_id",
-    "highlight", "keywords", "selected", "topic", "website",
+    "highlight", "keywords", "pdf", "topic", "website",
 }
 
 esc = html.escape
@@ -184,16 +184,22 @@ class Publication:
         self.highlight = tex(f.get("highlight", ""))
         self.abstract = tex(f.get("abstract", ""))
         self.keywords = tex(f.get("keywords", ""))
-        self.selected = f.get("selected", "").strip().lower() == "true"
         self.bibtex = bibtex_export(entry)
         self.venue, self.venue_detail = self._venue(f)
+        self.tag = f"{self.abbr} {self.year}" if self.abbr else str(self.year)
 
         doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", f.get("doi", "").strip())
         arxiv = f.get("arxiv", "").strip()
-        paper = f.get("url", "").strip() or (f"https://doi.org/{doi}" if doi else "")
+        publisher = f.get("url", "").strip() or (f"https://doi.org/{doi}" if doi else "")
+        pdf = f.get("pdf", "").strip()
+        if pdf.startswith("/") and not (STATIC / pdf.lstrip("/")).is_file():
+            raise BibError(f"entry '{self.key}': pdf '{pdf}' is not a file in static/")
+        # "Paper" opens the PDF kept in this repository when there is one.
         self.links = []  # (label, url)
-        if paper:
-            self.links.append(("Paper", paper))
+        if pdf:
+            self.links.append(("Paper", pdf))
+        if publisher:
+            self.links.append(("Publisher" if pdf else "Paper", publisher))
         if arxiv:
             self.links.append(("arXiv", f"https://arxiv.org/abs/{arxiv}"))
         for name, label in (("website", "Project page"), ("code", "Code"), ("dataset", "Dataset")):
@@ -251,15 +257,20 @@ def load_publications(site: dict, citations: dict) -> list[Publication]:
 # Components
 # ---------------------------------------------------------------------------
 
-def render_pub(pub: Publication, me: str) -> str:
+def render_authors(pub: Publication, me: str) -> str:
     authors = []
     for i, name in enumerate(pub.authors):
         mark = "<sup>*</sup>" if i < pub.equal else ""
         label = f"<strong>{esc(name)}</strong>" if name == me else esc(name)
         authors.append(label + mark)
-    author_line = ", ".join(authors)
+    line = ", ".join(authors)
     if pub.equal:
-        author_line += ' <span class="pub-footnote"><sup>*</sup>equal contribution</span>'
+        line += ' <span class="pub-footnote"><sup>*</sup>equal contribution</span>'
+    return line
+
+
+def render_pub(pub: Publication, me: str) -> str:
+    author_line = render_authors(pub, me)
 
     venue = [f'<span class="pub-venue-name">{esc(pub.venue)}</span>'] if pub.venue else []
     if pub.kind:
@@ -301,17 +312,6 @@ def render_pub(pub: Publication, me: str) -> str:
 </li>"""
 
 
-def render_project_card(project: dict) -> str:
-    extra = "".join(link(l["url"], l["label"], "card-link") for l in project.get("links", []))
-    return f"""<article class="card">
-  <span class="badge">{esc(project['tag'])}</span>
-  <h3 class="card-name"><a href="{esc(project['url'])}"{' target="_blank" rel="noopener"' if is_external(project['url']) else ''}>{esc(project['name'])}</a></h3>
-  <p class="card-title">{inline(project['title'])}</p>
-  <p class="card-summary">{inline(project['summary'])}</p>
-  <p class="card-links"><span class="card-go">{esc(project.get('url_label', 'Open'))} <span aria-hidden="true">→</span></span>{extra}</p>
-</article>"""
-
-
 def section(title: str, body: str, note: str = "", cls: str = "") -> str:
     """A band with its heading in the left rail and its content beside it."""
     note_html = f'<p class="rail-note">{note}</p>' if note else ""
@@ -339,6 +339,7 @@ class Site:
         self.meta = self.data["site"]
         self.citations = json.loads((CONTENT / "citations.json").read_text(encoding="utf-8"))
         self.pubs = load_publications(self.meta, self.citations)
+        self.pub_by_key = {p.key: p for p in self.pubs}
         self.pages: list[str] = []  # paths written, for the sitemap
         self.today = date.today()
 
@@ -415,6 +416,69 @@ class Site:
         if listed:
             self.pages.append(path)
 
+    # -- cards --------------------------------------------------------------
+
+    def card(self, card: dict) -> str:
+        """One illustrated card of the work grid: a paper from papers.bib, or a project."""
+        label = card.get("name") or card.get("paper") or card.get("title", "?")
+        pub = None
+        if "paper" in card:
+            pub = self.pub_by_key.get(card["paper"])
+            if pub is None:
+                raise BibError(f"card '{label}': paper '{card['paper']}' is not a key in papers.bib")
+        title = card.get("title") or (pub.title if pub else "")
+        name = card.get("name") or title
+        if title.lower().startswith(name.lower() + ":"):  # "P2Maze: A Protocol-Paired ..." under the name P2Maze
+            title = title[len(name) + 1:].strip()
+        tag = card.get("tag") or (pub.tag if pub else "")
+        if not (name and tag and card.get("summary") and card.get("image")):
+            raise KeyError(f"card '{label}' needs a name or title, a tag, a summary and an image")
+        if not (STATIC / card["image"].lstrip("/")).is_file():
+            raise FileNotFoundError(f"card '{label}': image '{card['image']}' is not a file in static/")
+
+        links = [(l["label"], l["url"]) for l in card.get("links", [])]
+        if pub:
+            links += [l for l in pub.links if l[1] not in {url for _, url in links}]
+        # Where the card itself goes: `url`, else the paper's project page, else its first link.
+        go = card.get("url") or next((url for text, url in links if text == "Project page"), links[0][1] if links else "")
+        if not go:
+            raise KeyError(f"card '{label}' has nowhere to go: give it a url, or a paper with a link")
+        go_label = card.get("url_label") or next((text for text, url in links if url == go), "Open")
+        more = "".join(link(url, text, "card-link") for text, url in links if url != go)
+        if pub and pub.cited_by:
+            more += link(pub.scholar_url, f"Cited by {pub.cited_by}", "card-link")
+
+        meta = f'<span class="badge">{esc(tag)}</span>'
+        if pub and pub.highlight:
+            meta += f'<span class="pub-highlight">{esc(pub.highlight)}</span>'
+        if pub and pub.topic:
+            meta += f'<span class="pub-topic">{esc(pub.topic)}</span>'
+        target = ' target="_blank" rel="noopener"' if is_external(go) else ""
+        subtitle = f'<p class="card-title">{inline(title)}</p>' if title and title != name else ""
+        authors = f'<p class="card-authors">{render_authors(pub, self.meta["name"])}</p>' if pub else ""
+        points = "".join(f"<li>{inline(x)}</li>" for x in card.get("points", []))
+        points = f'<ul class="card-points">{points}</ul>' if points else ""
+        fit = " card-media-cover" if card.get("image_fit") == "cover" else ""
+        return f"""<article class="card">
+  <div class="card-media{fit}"><img src="{esc(self.asset(card['image']))}" alt="{esc(card.get('image_alt', ''))}" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <div class="card-head">
+      <p class="card-meta">{meta}</p>
+      <h3 class="card-name{'' if card.get('name') else ' card-name-long'}"><a href="{esc(go)}"{target}>{esc(name)}</a></h3>
+      {subtitle}
+      {authors}
+    </div>
+    <div class="card-text">
+      <p class="card-summary">{inline(card['summary'])}</p>
+      {points}
+      <p class="card-links"><span class="card-go">{esc(go_label)} <span aria-hidden="true">→</span></span>{more}</p>
+    </div>
+  </div>
+</article>"""
+
+    def cards(self, cards: list[dict]) -> str:
+        return f'<div class="cards">{"".join(self.card(c) for c in cards)}</div>'
+
     # -- pages --------------------------------------------------------------
 
     def home(self) -> None:
@@ -436,7 +500,6 @@ class Site:
 </section>"""
 
         featured = [p for p in data.get("projects", []) if p.get("featured", True)]
-        selected = [p for p in self.pubs if p.selected]
         awards = "".join(
             f'<li class="entry"><span class="entry-label">{esc(a["year"])}</span>'
             f'<div><p class="entry-title">{inline(a["title"])}</p>'
@@ -447,15 +510,10 @@ class Site:
         body = hero
         if featured:
             body += section(
-                "Projects",
-                f'<div class="cards">{"".join(render_project_card(p) for p in featured)}</div>',
-                note='<a href="/projects/">All projects →</a>',
-            )
-        if selected:
-            body += section(
-                "Selected publications",
-                f'<ol class="pubs">{"".join(render_pub(p, meta["name"]) for p in selected)}</ol>',
-                note=f'<a href="/publications/">All {len(self.pubs)} publications →</a>',
+                "Selected work",
+                self.cards(featured),
+                note=f'<a href="/publications/">All {len(self.pubs)} publications →</a><br>'
+                '<a href="/projects/">Other projects →</a>',
             )
         if awards:
             body += section("Awards", f'<ul class="entries">{awards}</ul>')
@@ -512,10 +570,9 @@ class Site:
 
     def projects(self) -> None:
         data = self.data
-        body = page_head("Projects", "Research projects with their own pages, followed by earlier research and engineering work.")
-        cards = "".join(render_project_card(p) for p in data.get("projects", []))
-        if cards:
-            body += section("Project pages", f'<div class="cards">{cards}</div>')
+        body = page_head("Projects", "Selected research with its papers, pages, code and data, followed by earlier research and engineering work.")
+        if data.get("projects"):
+            body += section("Selected work", self.cards(data["projects"]))
         others = ""
         for p in data.get("other_projects", []):
             points = "".join(f"<li>{inline(x)}</li>" for x in p.get("points", []))
@@ -593,8 +650,8 @@ def build() -> None:
     site.service()
     site.custom_pages()
     site.extras()
-    selected = sum(p.selected for p in site.pubs)
-    print(f"Built {len(site.pages)} pages, {len(site.pubs)} publications ({selected} selected) -> {DIST}")
+    cards = len(site.data.get("projects", []))
+    print(f"Built {len(site.pages)} pages, {len(site.pubs)} publications, {cards} cards -> {DIST}")
 
 
 def serve(port: int = 8000) -> None:
